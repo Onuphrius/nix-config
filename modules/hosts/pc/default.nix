@@ -34,6 +34,7 @@
 		./_settings.nix
 		desktop
 		programs
+		cli-tools
 	      ];
 	      home.stateVersion = "26.05";
 	    };

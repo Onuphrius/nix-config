@@ -15,6 +15,7 @@
       neovim
       git
       librewolf
+      discord
     ];
   };
 }
