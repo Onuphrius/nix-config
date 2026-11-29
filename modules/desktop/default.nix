@@ -1,7 +1,7 @@
 { config, lib, ... }:
 
 let
-  compositor = config.flake.wayland.defaultCompositor;
+  compositor = config.flake.wayland.defaultCompositor or "sway";
 in
 {
   flake.modules.homeManager.desktop = {

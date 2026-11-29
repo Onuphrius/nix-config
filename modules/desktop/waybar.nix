@@ -5,7 +5,7 @@
       systemd.enable = true;
       settings =
         let
-          compositor = config.flake.wayland.defaultCompositor;
+          compositor = config.flake.wayland.defaultCompositor or "sway";
         in {
 	mainBar = {
 	  layer = "top";
@@ -16,9 +16,15 @@
 	  margin-right = 8;
 	  margin-left = 8;
 	  reload_style_on_change = true;
-	  modules-left = if compositor == "sway" then [ "sway/workspaces" "sway/mode" ] else [ "niri/workspaces" ];
+	  modules-left =
+	    if compositor == "sway" then
+	      [ "sway/workspaces" "sway/mode" ]
+	    else
+	      [ "niri/workspaces" ];
 	  modules-right = [ "battery" "clock" ];
-	} // (if compositor == "sway" then {
+	};
+      } // (
+	if compositor == "sway" then {
 	  "sway/workspaces" = {
 	    disable-scroll = true;
 	    all-outputs = true;
@@ -27,8 +33,8 @@
 	  "niri/workspaces" = {
 	    disable-scroll = true;
 	  };
-	});
-      };
+	}
+      );
     style = ''
 /* Transparent bar */
 window#waybar {

@@ -1,5 +1,4 @@
 {
-  flake.wayland.defaultCompositor = "sway";
   wayland.windowManager.sway = {
     config = {
       output = {

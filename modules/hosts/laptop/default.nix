@@ -11,8 +11,8 @@
         #Harware
 	./_hardware.nix
 	#Disko
-	./_disko.nix
-	inputs.disko.nixosModules.disko
+	#./_disko.nix
+	#inputs.disko.nixosModules.disko
 	#System
 	system
 	programs

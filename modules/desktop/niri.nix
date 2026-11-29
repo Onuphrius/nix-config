@@ -42,12 +42,12 @@
 
         binds = {
           "Super+Q" = { action = "close-window"; };
-          "Super+T" = { action = "spawn" args = ["kitty"]; };
-          "Super+S" = { action = "spawn" args = ["grim" "-g" "$(slurp)" "-" "|" "wl-copy"]; };
-          "Super+L" = { action = "spawn" args = ["hyprlock"]; };
-          "Super+N" = { action = "spawn" args = ["wlsunset-toggle"]; };
+          "Super+T" = { action = "spawn"; args = ["kitty"]; };
+          "Super+S" = { action = "spawn"; args = ["sh" "-c" "grim -g \"$(slurp)\" - | wl-copy"]; };
+          "Super+L" = { action = "spawn"; args = ["hyprlock"]; };
+          "Super+N" = { action = "spawn"; args = ["wlsunset-toggle"]; };
           "Super+W" = {
-            action = "spawn"
+            action = "spawn";
             args = ["rofi" "-show" "window" "-theme-str" "window { location: west; width: 20%;} inputbar {enabled: false;} listview {lines: 10; columns:1;}" "-window-format" "{t}"];
           };
 
@@ -64,30 +64,30 @@
           "Super+Shift+Down" = { action = "move-window-down"; };
 
           # Workspace navigation
-          "Super+1" = { action = "focus-workspace" args = [1]; };
-          "Super+2" = { action = "focus-workspace" args = [2]; };
-          "Super+3" = { action = "focus-workspace" args = [3]; };
-          "Super+4" = { action = "focus-workspace" args = [4]; };
-          "Super+5" = { action = "focus-workspace" args = [5]; };
-          "Super+6" = { action = "focus-workspace" args = [6]; };
-          "Super+7" = { action = "focus-workspace" args = [7]; };
-          "Super+8" = { action = "focus-workspace" args = [8]; };
-          "Super+9" = { action = "focus-workspace" args = [9]; };
-          "Super+0" = { action = "focus-workspace" args = [10]; };
+          "Super+1" = { action = "focus-workspace"; args = [1]; };
+          "Super+2" = { action = "focus-workspace"; args = [2]; };
+          "Super+3" = { action = "focus-workspace"; args = [3]; };
+          "Super+4" = { action = "focus-workspace"; args = [4]; };
+          "Super+5" = { action = "focus-workspace"; args = [5]; };
+          "Super+6" = { action = "focus-workspace"; args = [6]; };
+          "Super+7" = { action = "focus-workspace"; args = [7]; };
+          "Super+8" = { action = "focus-workspace"; args = [8]; };
+          "Super+9" = { action = "focus-workspace"; args = [9]; };
+          "Super+0" = { action = "focus-workspace"; args = [10]; };
 
           # Workspace movement
-          "Super+Shift+1" = { action = "move-window-to-workspace" args = [1]; };
-          "Super+Shift+2" = { action = "move-window-to-workspace" args = [2]; };
-          "Super+Shift+3" = { action = "move-window-to-workspace" args = [3]; };
-          "Super+Shift+4" = { action = "move-window-to-workspace" args = [4]; };
-          "Super+Shift+5" = { action = "move-window-to-workspace" args = [5]; };
-          "Super+Shift+6" = { action = "move-window-to-workspace" args = [6]; };
-          "Super+Shift+7" = { action = "move-window-to-workspace" args = [7]; };
-          "Super+Shift+8" = { action = "move-window-to-workspace" args = [8]; };
-          "Super+Shift+9" = { action = "move-window-to-workspace" args = [9]; };
-          "Super+Shift+0" = { action = "move-window-to-workspace" args = [10]; };
+          "Super+Shift+1" = { action = "move-window-to-workspace"; args = [1]; };
+          "Super+Shift+2" = { action = "move-window-to-workspace"; args = [2]; };
+          "Super+Shift+3" = { action = "move-window-to-workspace"; args = [3]; };
+          "Super+Shift+4" = { action = "move-window-to-workspace"; args = [4]; };
+          "Super+Shift+5" = { action = "move-window-to-workspace"; args = [5]; };
+          "Super+Shift+6" = { action = "move-window-to-workspace"; args = [6]; };
+          "Super+Shift+7" = { action = "move-window-to-workspace"; args = [7]; };
+          "Super+Shift+8" = { action = "move-window-to-workspace"; args = [8]; };
+          "Super+Shift+9" = { action = "move-window-to-workspace"; args = [9]; };
+          "Super+Shift+0" = { action = "move-window-to-workspace"; args = [10]; };
 
-          "Super+D" = { action = "spawn" args = ["rofi" "-show" "drun"]; };
+          "Super+D" = { action = "spawn"; args = ["rofi" "-show" "drun"]; };
         };
 
         animations = {
