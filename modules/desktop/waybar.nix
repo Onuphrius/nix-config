@@ -1,9 +1,12 @@
 {
-  flake.modules.homeManager.waybar = {
+  flake.modules.homeManager.waybar = {config, ...}: {
     programs.waybar = {
       enable = true;
       systemd.enable = true;
-      settings = {
+      settings =
+        let
+          compositor = config.flake.wayland.defaultCompositor;
+        in {
 	mainBar = {
 	  layer = "top";
 	  position = "top";
@@ -13,14 +16,18 @@
 	  margin-right = 8;
 	  margin-left = 8;
 	  reload_style_on_change = true;
-	  modules-left = [ "sway/workspaces" "sway/mode" ];
+	  modules-left = if compositor == "sway" then [ "sway/workspaces" "sway/mode" ] else [ "niri/workspaces" ];
 	  modules-right = [ "battery" "clock" ];
-	
+	} // (if compositor == "sway" then {
 	  "sway/workspaces" = {
 	    disable-scroll = true;
 	    all-outputs = true;
 	  };
-	};
+	} else {
+	  "niri/workspaces" = {
+	    disable-scroll = true;
+	  };
+	});
       };
     style = ''
 /* Transparent bar */

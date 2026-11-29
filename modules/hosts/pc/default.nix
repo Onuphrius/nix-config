@@ -3,7 +3,7 @@
 {
   flake.nixosConfigurations.pc =
     inputs.nixpkgs.lib.nixosSystem {
-      system = "x85_64-linux";
+      system = "x86_64-linux";
       specialArgs = {
         inherit inputs;
       };

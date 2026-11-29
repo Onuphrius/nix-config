@@ -1,5 +1,8 @@
-{ config, ... }:
+{ config, lib, ... }:
 
+let
+  compositor = config.flake.wayland.defaultCompositor;
+in
 {
   flake.modules.homeManager.desktop = {
     imports = with config.flake.modules.homeManager; [
@@ -7,11 +10,11 @@
       hyprlock
       mako
       rofi
-      sway
       swayidle
       waybar
       wlsunset
-    ];
+    ] ++ lib.optional (compositor == "sway") sway
+      ++ lib.optional (compositor == "niri") niri;
   };
   flake.modules.nixos.desktop = {
     imports = with config.flake.modules.nixos; [
@@ -19,3 +22,4 @@
     ];
   };
 }
+
