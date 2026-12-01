@@ -1,5 +1,5 @@
 {
-  flake.modules.nixos.tuigreet = {pkgs, ...}:{
+  flake.modules.nixos.greeter = {pkgs, ...}:{
     services.greetd = {
       enable = true;
       settings = {

@@ -10,6 +10,7 @@
       nix
       ssh
       security
+      direnv
     ];
   };
 }
