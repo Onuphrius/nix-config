@@ -5,6 +5,7 @@
       unzip
       tree
       fastfetch
+      tack
     ];
   };
 }
